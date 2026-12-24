@@ -1,0 +1,361 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Farmer Guide India</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f1f7ee;
+  color: #263b29;
+}
+
+header {
+  background: #176b37;
+  color: white;
+  text-align: center;
+  padding: 24px 12px;
+}
+
+header h1 {
+  margin: 0;
+}
+
+header p {
+  margin-bottom: 0;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px;
+  background: white;
+  flex-wrap: wrap;
+}
+
+button, select, input {
+  padding: 11px;
+  border-radius: 8px;
+  border: 1px solid #b8cbb9;
+  font-size: 15px;
+}
+
+button {
+  background: #176b37;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #0c4e26;
+}
+
+.container {
+  max-width: 850px;
+  margin: auto;
+  padding: 18px;
+}
+
+.search {
+  width: 100%;
+  margin: 15px 0;
+}
+
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 17px;
+  margin: 13px 0;
+  box-shadow: 0 2px 7px #00000010;
+}
+
+.card h3 {
+  color: #176b37;
+  margin-top: 0;
+}
+
+.warning {
+  background: #fff3d9;
+  border-left: 5px solid #e7a32b;
+  padding: 14px;
+  border-radius: 7px;
+  margin: 15px 0;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  background: #174d2b;
+  color: white;
+  margin-top: 30px;
+}
+
+.hidden {
+  display: none;
+}
+
+.tag {
+  display: inline-block;
+  background: #e4f3e6;
+  color: #176b37;
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1 id="appTitle">🌾 Farmer Guide India</h1>
+  <p id="subtitle">
+    Agricultural information for Indian farmers
+  </p>
+</header>
+
+<nav>
+  <select id="language" onchange="changeLanguage()">
+    <option value="en">English</option>
+    <option value="or">ଓଡ଼ିଆ</option>
+    <option value="hi">हिन्दी</option>
+  </select>
+</nav>
+
+<main class="container">
+
+  <h2 id="welcome">Welcome, Farmer!</h2>
+
+  <p id="intro">
+    Explore agricultural product categories,
+    their purposes and safety information.
+  </p>
+
+  <input
+    class="search"
+    id="search"
+    type="search"
+    placeholder="Search categories..."
+    oninput="displayCards()"
+  >
+
+  <div class="warning">
+    <strong id="warningTitle">⚠️ Important safety notice</strong>
+    <p id="warningText">
+      Pesticides can cause serious harm to people,
+      animals and the environment. Always follow
+      the official product label and consult a
+      qualified agricultural professional.
+    </p>
+  </div>
+
+  <h2 id="pesticideHeading">Pesticide categories</h2>
+  <div id="pesticideList"></div>
+
+  <h2 id="fertilizerHeading">Fertiliser categories</h2>
+  <div id="fertilizerList"></div>
+
+  <section class="card">
+    <h3 id="helpHeading">👨‍🌾 Need agricultural help?</h3>
+    <p id="helpText">
+      Contact your local Krishi Vigyan Kendra (KVK)
+      or government agricultural extension office
+      for crop-specific advice.
+    </p>
+  </section>
+
+  <section class="card">
+    <h3 id="emergencyHeading">🚨 Safety and emergencies</h3>
+    <p id="emergencyText">
+      If someone may have been exposed to a pesticide,
+      seek urgent medical assistance. Take the product
+      label or container information to medical staff
+      if it is safe to do so.
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  <p>🌱 <span id="footerText">Made for Indian Farmers</span></p>
+  <small>Educational information. Not a substitute
+  for professional agricultural or medical advice.</small>
+</footer>
+
+<script>
+
+const data = {
+  en: {
+    title: "Farmer Guide India",
+    subtitle: "Agricultural information for Indian farmers",
+    welcome: "Welcome, Farmer!",
+    intro: "Explore agricultural product categories, their purposes and safety information.",
+    warningTitle: "⚠️ Important safety notice",
+    warningText: "Pesticides can cause serious harm to people, animals and the environment. Always follow the official product label and consult a qualified agricultural professional.",
+    pesticideHeading: "Pesticide categories",
+    fertilizerHeading: "Fertiliser categories",
+    helpHeading: "👨‍🌾 Need agricultural help?",
+    helpText: "Contact your local Krishi Vigyan Kendra (KVK) or government agricultural extension office for crop-specific advice.",
+    emergencyHeading: "🚨 Safety and emergencies",
+    emergencyText: "If someone may have been exposed to a pesticide, seek urgent medical assistance. Take the product label or container information to medical staff if it is safe to do so.",
+    footerText: "Made for Indian Farmers",
+    search: "Search categories...",
+    purpose: "Purpose",
+    hazard: "Potential harmfulness",
+    caution: "Safety information",
+    pesticide: [
+      ["Insecticides", "Control insect pests.", "Some products can harm people, pollinators, aquatic life and other animals.", "Check the exact product label and seek qualified advice."],
+      ["Herbicides", "Manage unwanted weeds.", "Some products can harm nearby plants, soil organisms and water ecosystems.", "Never assume all herbicides have the same hazards."],
+      ["Fungicides", "Manage fungal plant diseases.", "Certain products may irritate or harm people and non-target organisms.", "Check official safety and environmental information."],
+      ["Biopesticides", "Biological products used in crop protection.", "Natural origin does not automatically mean harmless.", "Verify product registration and label information."]
+    ],
+    fertilizer: [
+      ["Organic fertilizers", "Supply nutrients through organic materials.", "Poorly managed materials may cause contamination or water pollution.", "Use verified, properly processed products."],
+      ["Biofertilizers", "Contain beneficial microorganisms.", "Product quality and storage conditions matter.", "Check quality certification and expiry information."],
+      ["Nitrogen fertilizers", "Supply nitrogen to plants.", "Excessive or incorrect use can pollute water and affect the environment.", "Seek soil-test-based professional guidance."],
+      ["Phosphorus and potassium fertilizers", "Supply important plant nutrients.", "Incorrect application can contribute to nutrient imbalance and environmental problems.", "Consult qualified agricultural experts."]
+    ]
+  },
+
+  or: {
+    title: "କୃଷକ ଗାଇଡ୍ ଇଣ୍ଡିଆ",
+    subtitle: "ଭାରତୀୟ କୃଷକଙ୍କ ପାଇଁ କୃଷି ସୂଚନା",
+    welcome: "ସ୍ୱାଗତ, କୃଷକ ଭାଇ ଓ ଭଉଣୀ!",
+    intro: "କୃଷି ଉତ୍ପାଦର ପ୍ରକାର, ଉଦ୍ଦେଶ୍ୟ ଓ ସୁରକ୍ଷା ସୂଚନା ଜାଣନ୍ତୁ।",
+    warningTitle: "⚠️ ଗୁରୁତ୍ୱପୂର୍ଣ୍ଣ ସୁରକ୍ଷା ସୂଚନା",
+    warningText: "କୀଟନାଶକ ମଣିଷ, ପଶୁ ଓ ପରିବେଶ ପାଇଁ କ୍ଷତିକାରକ ହୋଇପାରେ। ଅଫିସିଆଲ୍ ଲେବଲ୍ ପଢ଼ନ୍ତୁ ଏବଂ କୃଷି ବିଶେଷଜ୍ଞଙ୍କ ପରାମର୍ଶ ନିଅନ୍ତୁ।",
+    pesticideHeading: "କୀଟନାଶକର ପ୍ରକାର",
+    fertilizerHeading: "ସାରର ପ୍ରକାର",
+    helpHeading: "👨‍🌾 କୃଷି ସହାୟତା ଦରକାର କି?",
+    helpText: "ଫସଲ ସମ୍ବନ୍ଧୀୟ ପରାମର୍ଶ ପାଇଁ ନିକଟସ୍ଥ କୃଷି ବିଜ୍ଞାନ କେନ୍ଦ୍ର କିମ୍ବା ସରକାରୀ କୃଷି କାର୍ଯ୍ୟାଳୟ ସହିତ ଯୋଗାଯୋଗ କରନ୍ତୁ।",
+    emergencyHeading: "🚨 ସୁରକ୍ଷା ଓ ଜରୁରୀକାଳୀନ ସହାୟତା",
+    emergencyText: "କେହି କୀଟନାଶକ ସଂସ୍ପର୍ଶରେ ଆସିଥିବା ସନ୍ଦେହ ହେଲେ ତୁରନ୍ତ ଚିକିତ୍ସା ସହାୟତା ନିଅନ୍ତୁ।",
+    footerText: "ଭାରତୀୟ କୃଷକଙ୍କ ପାଇଁ ପ୍ରସ୍ତୁତ",
+    search: "ଖୋଜନ୍ତୁ...",
+    purpose: "ଉଦ୍ଦେଶ୍ୟ",
+    hazard: "ସମ୍ଭାବ୍ୟ କ୍ଷତି",
+    caution: "ସୁରକ୍ଷା ସୂଚନା",
+    pesticide: [
+      ["କୀଟନାଶକ", "କୀଟପତଙ୍ଗ ନିୟନ୍ତ୍ରଣ ପାଇଁ।", "ମଣିଷ, ମହୁମାଛି, ଜଳଜୀବ ଓ ଅନ୍ୟ ପଶୁଙ୍କ କ୍ଷତି ହୋଇପାରେ।", "ଉତ୍ପାଦର ଅଫିସିଆଲ୍ ଲେବଲ୍ ଯାଞ୍ଚ କରନ୍ତୁ।"],
+      ["ଘାସମରା ଔଷଧ", "ଅନାବଶ୍ୟକ ଘାସ ନିୟନ୍ତ୍ରଣ ପାଇଁ।", "ଅନ୍ୟ ଗଛ, ମାଟି ଓ ଜଳ ପରିବେଶର କ୍ଷତି ହୋଇପାରେ।", "ବିଶେଷଜ୍ଞଙ୍କ ପରାମର୍ଶ ନିଅନ୍ତୁ।"],
+      ["କବକନାଶକ", "ଫସଲର କବକଜନିତ ରୋଗ ନିୟନ୍ତ୍ରଣ ପାଇଁ।", "କେତେକ ଉତ୍ପାଦ ମଣିଷ ଓ ଅନ୍ୟ ଜୀବଙ୍କ ପାଇଁ କ୍ଷତିକାରକ।", "ସୁରକ୍ଷା ସୂଚନା ଯାଞ୍ଚ କରନ୍ତୁ।"],
+      ["ଜୈବ କୀଟନାଶକ", "ଜୈବିକ ଉପାୟରେ ଫସଲ ସୁରକ୍ଷା ପାଇଁ।", "ପ୍ରାକୃତିକ ହେଲେ ମଧ୍ୟ ସମ୍ପୂର୍ଣ୍ଣ ସୁରକ୍ଷିତ ନୁହେଁ।", "ପଞ୍ଜୀକରଣ ଓ ଲେବଲ୍ ଯାଞ୍ଚ କରନ୍ତୁ।"]
+    ],
+    fertilizer: [
+      ["ଜୈବିକ ସାର", "ଜୈବ ପଦାର୍ଥରୁ ପୋଷକ ଯୋଗାଇଥାଏ।", "ଭୁଲ୍ ପରିଚାଳନାରେ ଜଳ ପ୍ରଦୂଷଣ ହୋଇପାରେ।", "ଯାଞ୍ଚ ହୋଇଥିବା ଉତ୍ପାଦ ବ୍ୟବହାର କରନ୍ତୁ।"],
+      ["ଜୈବ ସାର", "ଉପକାରୀ ଅଣୁଜୀବ ଯୋଗାଇଥାଏ।", "ଉତ୍ପାଦର ଗୁଣବତ୍ତା ଓ ସଂରକ୍ଷଣ ଜରୁରୀ।", "ମିଆଦ ଓ ଗୁଣବତ୍ତା ଯାଞ୍ଚ କରନ୍ତୁ।"],
+      ["ନାଇଟ୍ରୋଜେନ୍ ସାର", "ଗଛକୁ ନାଇଟ୍ରୋଜେନ୍ ଯୋଗାଇଥାଏ।", "ଅତ୍ୟଧିକ ବ୍ୟବହାରରେ ଜଳ ଓ ପରିବେଶ ପ୍ରଦୂଷିତ ହୋଇପାରେ।", "ମାଟି ପରୀକ୍ଷା ଅନୁଯାୟୀ ପରାମର୍ଶ ନିଅନ୍ତୁ।"],
+      ["ଫସଫରସ୍ ଓ ପଟାସ୍ ସାର", "ଗଛକୁ ଆବଶ୍ୟକ ପୋଷକ ଯୋଗାଇଥାଏ।", "ଭୁଲ୍ ବ୍ୟବହାରରେ ପୋଷକ ସନ୍ତୁଳନ ନଷ୍ଟ ହୋଇପାରେ।", "କୃଷି ବିଶେଷଜ୍ଞଙ୍କ ପରାମର୍ଶ ନିଅନ୍ତୁ।"]
+    ]
+  },
+
+  hi: {
+    title: "किसान गाइड इंडिया",
+    subtitle: "भारतीय किसानों के लिए कृषि जानकारी",
+    welcome: "स्वागत है किसान भाई और बहनों!",
+    intro: "कृषि उत्पादों की श्रेणियों, उनके उद्देश्य और सुरक्षा जानकारी जानें।",
+    warningTitle: "⚠️ महत्वपूर्ण सुरक्षा सूचना",
+    warningText: "कीटनाशक मनुष्यों, जानवरों और पर्यावरण को नुकसान पहुँचा सकते हैं। आधिकारिक उत्पाद लेबल पढ़ें और कृषि विशेषज्ञ से सलाह लें।",
+    pesticideHeading: "कीटनाशकों की श्रेणियाँ",
+    fertilizerHeading: "उर्वरकों की श्रेणियाँ",
+    helpHeading: "👨‍🌾 कृषि सहायता चाहिए?",
+    helpText: "फसल संबंधी सलाह के लिए अपने नजदीकी कृषि विज्ञान केंद्र या सरकारी कृषि कार्यालय से संपर्क करें।",
+    emergencyHeading: "🚨 सुरक्षा और आपातकाल",
+    emergencyText: "यदि किसी के कीटनाशक के संपर्क में आने की आशंका हो, तो तुरंत चिकित्सा सहायता लें।",
+    footerText: "भारतीय किसानों के लिए बनाया गया",
+    search: "श्रेणियाँ खोजें...",
+    purpose: "उद्देश्य",
+    hazard: "संभावित नुकसान",
+    caution: "सुरक्षा जानकारी",
+    pesticide: [
+      ["कीटनाशक", "हानिकारक कीटों को नियंत्रित करने के लिए।", "कुछ उत्पाद मनुष्यों, मधुमक्खियों, जलीय जीवों और अन्य जानवरों को नुकसान पहुँचा सकते हैं।", "आधिकारिक उत्पाद लेबल की जाँच करें।"],
+      ["खरपतवारनाशक", "अनचाहे खरपतवारों को नियंत्रित करने के लिए।", "कुछ उत्पाद आसपास के पौधों, मिट्टी और जल पर्यावरण को नुकसान पहुँचा सकते हैं।", "विशेषज्ञ की सलाह लें।"],
+      ["फफूंदनाशक", "फसलों में फफूंद जनित रोगों को नियंत्रित करने के लिए।", "कुछ उत्पाद मनुष्यों और अन्य जीवों के लिए हानिकारक हो सकते हैं।", "सुरक्षा जानकारी जाँचें।"],
+      ["जैव कीटनाशक", "जैविक तरीकों से फसल सुरक्षा के लिए।", "प्राकृतिक होने का अर्थ पूरी तरह सुरक्षित होना नहीं है।", "पंजीकरण और लेबल की जाँच करें।"]
+    ],
+    fertilizer: [
+      ["जैविक खाद", "जैविक पदार्थों से पोषक तत्व प्रदान करती है।", "गलत प्रबंधन से जल प्रदूषण हो सकता है।", "गुणवत्ता जाँचे हुए उत्पाद चुनें।"],
+      ["जैव उर्वरक", "लाभकारी सूक्ष्मजीव प्रदान करते हैं।", "गुणवत्ता और भंडारण महत्वपूर्ण हैं।", "गुणवत्ता और समाप्ति तिथि जाँचें।"],
+      ["नाइट्रोजन उर्वरक", "पौधों को नाइट्रोजन प्रदान करते हैं।", "अत्यधिक उपयोग से जल और पर्यावरण प्रदूषित हो सकते हैं।", "मिट्टी की जाँच के आधार पर सलाह लें।"],
+      ["फॉस्फोरस और पोटैशियम उर्वरक", "पौधों को आवश्यक पोषक तत्व देते हैं।", "गलत उपयोग से पोषक असंतुलन हो सकता है।", "कृषि विशेषज्ञ से सलाह लें।"]
+    ]
+  }
+};
+
+function setText(id, value) {
+  document.getElementById(id).textContent = value;
+}
+
+function changeLanguage() {
+  const lang = document.getElementById("language").value;
+  const t = data[lang];
+
+  setText("appTitle", "🌾 " + t.title);
+  setText("subtitle", t.subtitle);
+  setText("welcome", t.welcome);
+  setText("intro", t.intro);
+  setText("warningTitle", t.warningTitle);
+  setText("warningText", t.warningText);
+  setText("pesticideHeading", t.pesticideHeading);
+  setText("fertilizerHeading", t.fertilizerHeading);
+  setText("helpHeading", t.helpHeading);
+  setText("helpText", t.helpText);
+  setText("emergencyHeading", t.emergencyHeading);
+  setText("emergencyText", t.emergencyText);
+  setText("footerText", t.footerText);
+
+  document.getElementById("search").placeholder = t.search;
+
+  displayCards();
+}
+
+function makeCards(items, lang) {
+  const t = data[lang];
+
+  return items.map(item => `
+    <article class="card">
+      <span class="tag">${lang === "or" ? "କୃଷି ସୂଚନା" :
+        lang === "hi" ? "कृषि जानकारी" :
+        "Agricultural information"}</span>
+      <h3>${item[0]}</h3>
+      <p><strong>${t.purpose}:</strong> ${item[1]}</p>
+      <p><strong>${t.hazard}:</strong> ${item[2]}</p>
+      <p><strong>${t.caution}:</strong> ${item[3]}</p>
+    </article>
+  `).join("");
+}
+
+function displayCards() {
+  const lang = document.getElementById("language").value;
+  const query = document.getElementById("search").value.toLowerCase();
+
+  const p = data[lang].pesticide.filter(item =>
+    item.join(" ").toLowerCase().includes(query)
+  );
+
+  const f = data[lang].fertilizer.filter(item =>
+    item.join(" ").toLowerCase().includes(query)
+  );
+
+  document.getElementById("pesticideList").innerHTML =
+    makeCards(p, lang);
+
+  document.getElementById("fertilizerList").innerHTML =
+    makeCards(f, lang);
+}
+
+changeLanguage();
+
+</script>
+</body>
+</html>
